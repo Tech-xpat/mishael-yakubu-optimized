@@ -19,12 +19,14 @@ import {
   Plus,
   Mail,
   ShieldCheck,
+  Tag,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useSeo } from '../lib/seo';
 import AdminCategories from '../components/admin/AdminCategories';
 import Collapsible from '../components/admin/Collapsible';
 import AdminEmailMarketing from '../components/admin/AdminEmailMarketing';
+import AdminPrices from '../components/admin/AdminPrices';
 import AdminBackup from '../components/admin/AdminBackup';
 import { allCategories, subcategoriesFor, fetchConfig, EMPTY_CONFIG, type CategoryConfig } from '../lib/categories';
 import { comparePosition, type PortfolioItem } from '../lib/portfolioApi';
@@ -479,6 +481,10 @@ const AdminDashboard = () => {
         {/* Categories */}
         <Collapsible title="Categories" icon={<FolderPlus size={20} />} badge={CATEGORIES.length} storageKey="categories">
           <AdminCategories config={config} items={items} onConfig={setConfig} />
+        </Collapsible>
+
+        <Collapsible title="Package prices & voice agent" icon={<Tag size={20} />} storageKey="prices" lazyMount>
+          <AdminPrices />
         </Collapsible>
 
         <Collapsible title="Subscribers & newsletter" icon={<Mail size={20} />} storageKey="subs" lazyMount>

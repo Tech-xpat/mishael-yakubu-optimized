@@ -7,6 +7,10 @@ import {
   CalendarDays, Briefcase, Gauge, PenTool, Clock, Zap, Gem,
 } from 'lucide-react';
 import { servicesWhatsappUrl } from '../lib/contact';
+import { usePrices } from '../lib/prices';
+
+const PKG_KEYS = ['starter', 'mini', 'growth', 'mega', 'super'];
+const ADDON_KEYS = ['ssd', 'smm', 'idcards', 'daily', 'custom', 'bizcards', 'banners'];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -117,6 +121,7 @@ const extraEnquiry =
 const Services = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
+  const prices = usePrices();
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -241,6 +246,11 @@ const Services = () => {
                       <h3 className="mb-3 font-display text-3xl font-bold text-white md:mb-4 md:text-4xl">
                         {service.title}
                       </h3>
+                      {prices[PKG_KEYS[i]] && (
+                        <p className="mb-3 inline-block border border-white/25 px-3 py-1.5 font-display text-xl font-bold text-white md:text-2xl" style={{ boxShadow: '3px 3px 0 0 rgb(var(--key-shadow))' }}>
+                          {prices[PKG_KEYS[i]]}
+                        </p>
+                      )}
                       <p className="max-w-md font-body text-sm leading-relaxed text-white/65 md:text-base">
                         {service.description}
                       </p>
@@ -295,13 +305,14 @@ const Services = () => {
             <p className="mb-2 font-body text-xs uppercase tracking-[0.3em] text-white/50">Add-ons</p>
             <h3 className="mb-5 font-display text-3xl font-bold text-white md:text-4xl">Additional Services</h3>
             <ul className="flex flex-wrap gap-2.5">
-              {additional.map((item) => (
+              {additional.map((item, n) => (
                 <li
                   key={item.text}
                   className="flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 font-body text-xs text-white/80 sm:text-sm"
                 >
                   <item.icon size={16} strokeWidth={1.5} className="shrink-0 text-white/90" aria-hidden="true" />
                   {item.text}
+                  {prices[ADDON_KEYS[n]] && <span className="font-semibold text-white">{prices[ADDON_KEYS[n]]}</span>}
                 </li>
               ))}
             </ul>
