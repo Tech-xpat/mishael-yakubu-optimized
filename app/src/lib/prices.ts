@@ -37,6 +37,22 @@ export const PRICE_ITEMS: PriceItem[] = [
 
 export type PriceMap = Record<string, string>;
 
+/** Starting prices used until the admin saves their own in the dashboard. */
+export const DEFAULT_PRICES: PriceMap = {
+  starter: '₦30,000',
+  mini: '₦130,000',
+  growth: '₦350,000',
+  mega: '₦700,000',
+  super: 'From ₦2,500,000',
+  ssd: '₦25,000',
+  smm: '₦80,000 / month',
+  idcards: '₦20,000',
+  daily: '₦15,000',
+  custom: 'From ₦10,000 per design',
+  bizcards: '₦15,000',
+  banners: '₦15,000 each',
+};
+
 function clean(raw: unknown): PriceMap {
   const out: PriceMap = {};
   if (raw && typeof raw === 'object') {
@@ -49,7 +65,7 @@ function clean(raw: unknown): PriceMap {
 }
 
 const CACHE_KEY = 'price-config';
-let current: PriceMap = clean(readCache<PriceMap>(CACHE_KEY));
+let current: PriceMap = clean(readCache<PriceMap>(CACHE_KEY) ?? DEFAULT_PRICES);
 const listeners = new Set<() => void>();
 
 export const getPrices = (): PriceMap => current;
@@ -77,7 +93,7 @@ export async function loadPrices(fresh = false): Promise<PriceMap> {
     const res = await fetch(`${PRICES_URL}?v=${fresh ? Date.now() : Math.floor(Date.now() / 30000)}`, {
       cache: fresh ? 'no-store' : 'default',
     });
-    setPrices(res.ok ? await res.json() : {});
+    setPrices(res.ok ? await res.json() : DEFAULT_PRICES);
   } catch {
     /* keep cached values */
   }
