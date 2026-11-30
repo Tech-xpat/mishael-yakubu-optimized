@@ -4,11 +4,10 @@ import { answer, handoffUrl, WELCOME, type ChatMessage, type Chip } from '../lib
 import { servicesWhatsappUrl } from '../lib/contact';
 import { scrollToTarget } from '../lib/scrollTo';
 import { useInView } from '../lib/useInView';
-import { openAgentCall } from '../lib/agentCall';
+import { TP_KEY, openAgentCall } from '../lib/agentCall';
 import { whatsappUrl, WHATSAPP_DISPLAY } from '../lib/contact';
 
 const AgentCall = lazy(() => import('../components/AgentCall'));
-const TP_KEY = (import.meta.env.VITE_THUNDERPHONE_PUBLISHABLE_KEY as string | undefined) || '';
 
 const NODES = ['Caller speaks', 'Agent listens', 'Knows prices', 'Agent replies', 'Lead to WhatsApp'];
 
