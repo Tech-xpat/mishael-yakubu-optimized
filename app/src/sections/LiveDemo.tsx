@@ -114,23 +114,11 @@ export default function LiveDemo() {
             ))}
           </ol>
 
-          {/* call to action */}
-          <button
-            type="button"
-            onClick={openAgentCall}
-            className="key-btn call-fab group mt-8 flex w-full items-center justify-center gap-3 rounded-full px-6 py-4 font-body text-sm font-bold uppercase tracking-wider sm:w-auto"
-          >
-            <span className="call-ring relative flex h-9 w-9 items-center justify-center rounded-full bg-black text-white">
-              <Phone size={18} fill="currentColor" className="call-shake" />
-            </span>
-            <span>Call my AI agent now</span>
-          </button>
-
           <a
             href={servicesWhatsappUrl("Hello Mishael, I'd like a WhatsApp bot or automation built for my business.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="key-btn key-btn-wa group mt-4 inline-flex w-full items-center justify-center gap-2.5 px-6 py-3.5 font-body text-sm font-semibold uppercase tracking-wider sm:w-auto"
+            className="key-btn key-btn-wa group mt-8 inline-flex w-full items-center justify-center gap-2.5 px-6 py-3.5 font-body text-sm font-semibold uppercase tracking-wider sm:w-auto"
           >
             <MessageCircle size={18} fill="currentColor" />
             <span>Build one for my business</span>
