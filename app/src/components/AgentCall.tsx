@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Volume2 } from 'lucide-react';
 import { Mic, MicOff, Phone, PhoneOff, Loader2 } from 'lucide-react';
 import { useThunderPhone } from '@thunderphone/widget';
 
@@ -26,6 +27,25 @@ export default function AgentCall({ publishableKey, onState, autoStart }: { publ
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const live = phone.state === 'connected';
+  // Phones block audio that starts without a fresh tap. If the agent's voice is blocked, offer one tap to unlock it.
+  const [blocked, setBlocked] = useState(false);
+  useEffect(() => {
+    if (!live) return setBlocked(false);
+    const t = window.setInterval(() => {
+      const els = Array.from(document.querySelectorAll('audio'));
+      const stuck = els.some((a) => a.srcObject && a.paused);
+      setBlocked(stuck);
+      if (stuck) els.forEach((a) => a.srcObject && a.paused && a.play().catch(() => {}));
+    }, 800);
+    return () => window.clearInterval(t);
+  }, [live]);
+  const unlock = () => {
+    document.querySelectorAll('audio').forEach((a) => {
+      a.muted = false;
+      a.volume = 1;
+      if (a.srcObject) a.play().then(() => setBlocked(false)).catch(() => {});
+    });
+  };
   const connecting = phone.state === 'connecting';
 
   const status =
@@ -52,6 +72,11 @@ export default function AgentCall({ publishableKey, onState, autoStart }: { publ
         Ask about packages, prices, features or delivery. It answers for Empire Digitals Worldwide.
       </p>
 
+      {blocked && (
+        <button onClick={unlock} data-no-press className="key-btn mt-5 flex items-center gap-2 rounded-full px-5 py-2.5 font-body text-xs font-bold uppercase tracking-wider">
+          <Volume2 size={16} /> Tap to hear the agent
+        </button>
+      )}
       <div className="mt-7 flex items-center gap-4">
         {live && (
           <button data-no-press onClick={phone.toggleMute} aria-label={phone.isMuted ? 'Unmute microphone' : 'Mute microphone'} className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2a3942] text-[#e9edef]">
