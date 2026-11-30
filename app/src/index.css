@@ -772,3 +772,31 @@ html[data-theme='light'] .slide-over { box-shadow: 0 -24px 60px -16px rgba(0, 0,
 @media (prefers-reduced-motion: reduce) {
   .tech-word, .tech-word::before, .tech-word::after, .tech-led, .tech-cursor { animation: none; }
 }
+
+/* Call button: ringing pulse and handset shake */
+.call-ring::before,
+.call-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--key-shadow));
+  animation: call-pulse 2s ease-out infinite;
+}
+.call-ring::after { animation-delay: 1s; }
+@keyframes call-pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.call-shake { animation: call-shake 2.4s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes call-shake {
+  0%, 60%, 100% { transform: rotate(0); }
+  66% { transform: rotate(-16deg); }
+  72% { transform: rotate(14deg); }
+  78% { transform: rotate(-12deg); }
+  84% { transform: rotate(10deg); }
+  90% { transform: rotate(-6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .call-ring::before, .call-ring::after, .call-shake { animation: none; }
+}

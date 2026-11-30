@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { MessageCircle, Send, X, ArrowUpRight } from 'lucide-react';
+import { MessageCircle, Phone, Send, X, ArrowUpRight } from 'lucide-react';
+import { openAgentCall } from '../lib/agentCall';
 import {
   WA_CHIP,
-  WA_PROMPT,
+  CALL_CHIP,
   WELCOME,
   answer,
   handoffUrl,
@@ -138,15 +139,22 @@ export default function ChatAssistant() {
       { id: nextId.current++, role: 'user', text },
     ]);
     const reply = answer(text, ctxRef.current);
-    const hasWa = reply.chips.some((c) => c.kind === 'whatsapp');
-    // Ask about WhatsApp once the chat has some history, or when the topic is a project enquiry.
-    const ask = !hasWa && (turn === 2 || reply.offerWhatsApp);
-    botSay(ask ? `${reply.text}\n\n${WA_PROMPT}` : reply.text, ask ? [WA_CHIP, ...reply.chips] : reply.chips);
+    // The assistant handles the conversation itself. WhatsApp (meeting Mishael) is offered only when the
+    // visitor asks for him, or when the assistant could not answer.
+    const wantsPerson = /\b(whatsapp|meet|meeting|speak to|talk to (him|mishael|a person|someone)|human|real person|contact|reach him|call him)\b/i.test(text);
+    const rest = reply.chips.filter((c) => c.kind !== 'whatsapp' && c.kind !== 'call');
+    const chips = [...(wantsPerson || reply.fallback ? [WA_CHIP] : []), ...rest.slice(0, 3), CALL_CHIP];
+    void turn;
+    botSay(reply.text, chips);
   };
 
   const onChip = (chip: Chip) => {
     if (chip.kind === 'ask') return send(chip.label);
     if (chip.kind === 'whatsapp') return openWhatsApp();
+    if (chip.kind === 'call') {
+      setOpen(false);
+      return openAgentCall();
+    }
     // portfolio
     if (pathname === '/') scrollToTarget('#portfolio');
     else navigate('/', { state: { scrollTo: '#portfolio' } });
@@ -185,6 +193,14 @@ export default function ChatAssistant() {
               <p className="truncate font-body text-sm font-semibold">Mishael's Assistant</p>
               <p className="font-body text-xs text-white/60">Always online</p>
             </div>
+            <button
+              type="button"
+              onClick={() => { setOpen(false); openAgentCall(); }}
+              aria-label="Call the AI voice agent"
+              className="key-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+            >
+              <Phone size={17} fill="currentColor" />
+            </button>
             <button
               type="button"
               data-no-press

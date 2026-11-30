@@ -4,6 +4,7 @@ import { answer, handoffUrl, WELCOME, type ChatMessage, type Chip } from '../lib
 import { servicesWhatsappUrl } from '../lib/contact';
 import { scrollToTarget } from '../lib/scrollTo';
 import { useInView } from '../lib/useInView';
+import { openAgentCall } from '../lib/agentCall';
 import { whatsappUrl, WHATSAPP_DISPLAY } from '../lib/contact';
 
 const AgentCall = lazy(() => import('../components/AgentCall'));
@@ -60,6 +61,7 @@ export default function LiveDemo() {
   const onChip = (c: Chip) => {
     if (c.kind === 'ask') ask(c.label);
     else if (c.kind === 'portfolio') scrollToTarget('#portfolio');
+    else if (c.kind === 'call') openAgentCall();
     else {
       const msgs: ChatMessage[] = lines.map((l) => ({ id: l.id, role: l.role, text: l.text }));
       window.open(handoffUrl(msgs), '_blank', 'noopener,noreferrer');
@@ -113,33 +115,23 @@ export default function LiveDemo() {
             ))}
           </ol>
 
-          {/* log */}
-          <div className="mt-6 max-w-xl border border-white/10 bg-white/[0.03] p-4" aria-live="off">
-            <p className="mono-label mb-3">System log</p>
-            <div className="h-36 overflow-hidden font-mono text-[11px] leading-6 text-white/70 sm:text-xs" style={{ fontFamily: 'ui-monospace, Menlo, Consolas, monospace' }}>
-              {mode === 'call' ? (
-                <>
-                  <p className="text-white/35">&gt; agent.voice  thunderphone</p>
-                  <p className="text-white/35">&gt; knowledge  packages, features, prices</p>
-                  <p className="text-white/35">&gt; call.state  {callState}</p>
-                  <p className="text-white/35">&gt; handoff  whatsapp ready</p>
-                </>
-              ) : (
-                <>
-                  <p className="text-white/35">&gt; assistant.mode  live</p>
-                  <p className="text-white/35">&gt; knowledge  this website</p>
-                  <p className="text-white/35">&gt; messages  {lines.filter((l) => l.role === 'user').length}</p>
-                  <p className="text-white/35">&gt; handoff  whatsapp ready</p>
-                </>
-              )}
-            </div>
-          </div>
+          {/* call to action */}
+          <button
+            type="button"
+            onClick={openAgentCall}
+            className="key-btn call-fab group mt-8 flex w-full items-center justify-center gap-3 rounded-full px-6 py-4 font-body text-sm font-bold uppercase tracking-wider sm:w-auto"
+          >
+            <span className="call-ring relative flex h-9 w-9 items-center justify-center rounded-full bg-black text-white">
+              <Phone size={18} fill="currentColor" className="call-shake" />
+            </span>
+            <span>Call my AI agent now</span>
+          </button>
 
           <a
             href={servicesWhatsappUrl("Hello Mishael, I'd like a WhatsApp bot or automation built for my business.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="key-btn key-btn-wa group mt-8 inline-flex w-full items-center justify-center gap-2.5 px-6 py-3.5 font-body text-sm font-semibold uppercase tracking-wider sm:w-auto"
+            className="key-btn key-btn-wa group mt-4 inline-flex w-full items-center justify-center gap-2.5 px-6 py-3.5 font-body text-sm font-semibold uppercase tracking-wider sm:w-auto"
           >
             <MessageCircle size={18} fill="currentColor" />
             <span>Build one for my business</span>

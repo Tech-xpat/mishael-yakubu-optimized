@@ -12,7 +12,7 @@ import {
   WHATSAPP_INTL,
 } from './contact';
 
-export type ChipKind = 'ask' | 'whatsapp' | 'portfolio';
+export type ChipKind = 'ask' | 'whatsapp' | 'portfolio' | 'call';
 export interface Chip {
   label: string;
   kind: ChipKind;
@@ -39,6 +39,7 @@ export interface KnowledgeContext {
 }
 
 const ask = (label: string): Chip => ({ label, kind: 'ask' });
+export const CALL_CHIP: Chip = { label: 'Talk to the voice agent', kind: 'call' };
 export const WA_CHIP: Chip = { label: 'Continue on WhatsApp', kind: 'whatsapp' };
 
 interface Entry {

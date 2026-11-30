@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Mic, MicOff, Phone, PhoneOff, Loader2 } from 'lucide-react';
 import { useThunderPhone } from '@thunderphone/widget';
 
@@ -6,7 +7,7 @@ import { useThunderPhone } from '@thunderphone/widget';
  * Loaded only when a visitor opens the call tab (the voice library is large).
  * The publishable key is browser-safe: it is locked to the allowed domains in the Thunder Phone dashboard.
  */
-export default function AgentCall({ publishableKey, onState }: { publishableKey: string; onState?: (s: string) => void }) {
+export default function AgentCall({ publishableKey, onState, autoStart }: { publishableKey: string; onState?: (s: string) => void; autoStart?: boolean }) {
   const phone = useThunderPhone({
     publishableKey,
     ringtone: true,
@@ -14,6 +15,16 @@ export default function AgentCall({ publishableKey, onState }: { publishableKey:
     onDisconnect: () => onState?.('ended'),
     onError: () => onState?.('error'),
   });
+  const started = useRef(false);
+  const { connect, disconnect } = phone;
+  useEffect(() => {
+    if (autoStart && !started.current) {
+      started.current = true;
+      connect();
+    }
+    return () => disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const live = phone.state === 'connected';
   const connecting = phone.state === 'connecting';
 

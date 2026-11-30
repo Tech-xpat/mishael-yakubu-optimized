@@ -17,6 +17,8 @@ import App from './App.tsx'
 import ScrollToTop from './components/ScrollToTop'
 import SmoothScroll from './components/SmoothScroll'
 import ChatAssistant from './components/ChatAssistant'
+import CallFab from './components/CallFab'
+import CallAgentModal from './components/CallAgentModal'
 import ThemeGuard from './components/ThemeGuard'
 import { RouteSkeleton } from './components/Skeletons'
 import { installPressFeedback } from './lib/pressFeedback'
@@ -51,6 +53,8 @@ createRoot(document.getElementById('root')!).render(
         </Routes>
       </Suspense>
       <ChatAssistant />
+      <CallFab />
+      <CallAgentModal />
     </BrowserRouter>
   </StrictMode>,
 )
