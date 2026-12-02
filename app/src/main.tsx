@@ -17,6 +17,7 @@ import App from './App.tsx'
 import ScrollToTop from './components/ScrollToTop'
 import SmoothScroll from './components/SmoothScroll'
 import ChatAssistant from './components/ChatAssistant'
+import { startAnalytics } from './lib/analytics'
 import CallFab from './components/CallFab'
 import CallAgentModal from './components/CallAgentModal'
 import ThemeGuard from './components/ThemeGuard'
@@ -31,6 +32,8 @@ const AdminRoutes = lazy(() => import('./pages/AdminRoutes'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 installPressFeedback()
+
+startAnalytics()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
