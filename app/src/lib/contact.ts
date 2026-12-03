@@ -26,3 +26,6 @@ const wa = (intl: string, text: string) => `https://wa.me/${intl}?text=${encodeU
 
 export const whatsappUrl = (text: string = WHATSAPP_PREFILL) => wa(WHATSAPP_INTL, text);
 export const servicesWhatsappUrl = (text: string) => wa(SERVICES_WHATSAPP_INTL, text);
+
+/** Paste a Cal.com / Calendly / Google Calendar booking link here to show a "Book a meeting" button. Leave '' to hide it. */
+export const BOOKING_URL = '';

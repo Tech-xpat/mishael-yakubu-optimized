@@ -7,6 +7,7 @@ create table if not exists public.leads (
   business text,
   package_interest text,
   whatsapp text,
+  email text,
   need text,
   summary text,
   transcript jsonb,
@@ -16,6 +17,8 @@ create table if not exists public.leads (
   note text,
   created_at timestamptz not null default now()
 );
+
+alter table public.leads add column if not exists email text;
 
 create index if not exists leads_created_idx on public.leads (created_at desc);
 

@@ -29,6 +29,7 @@ import { installPressFeedback } from './lib/pressFeedback'
 const CategoryPage = lazy(() => import('./pages/CategoryPage'))
 const GalleryPage = lazy(() => import('./pages/GalleryPage'))
 const AdminRoutes = lazy(() => import('./pages/AdminRoutes'))
+const PaySuccess = lazy(() => import('./pages/PaySuccess'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 installPressFeedback()
@@ -51,6 +52,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/portfolio/:type" element={<CategoryPage />} />
           <Route path="/portfolio/:type/:subcategory" element={<CategoryPage />} />
           <Route path="/gallery/:category" element={<GalleryPage />} />
+          <Route path="/pay/success" element={<PaySuccess />} />
           <Route path="/greatness/*" element={<AdminRoutes />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

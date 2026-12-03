@@ -58,7 +58,8 @@ export default async function handler(req: Req, res: Res) {
   const whatsapp = clean(f.whatsapp_number, 30);
   const pkg = clean(f.package_interest, 60);
   const need = clean(f.project_need, 400);
-  const hasContact = !!(name || whatsapp);
+  const email = clean(f.customer_email, 120);
+  const hasContact = !!(name || whatsapp || email);
 
   // Skip silent calls and tests where nobody really spoke.
   if (!hasContact && callerTurns < 2) return res.status(200).json({ ok: true, skipped: true });
@@ -77,6 +78,7 @@ export default async function handler(req: Req, res: Res) {
       business,
       package_interest: pkg,
       whatsapp,
+      email,
       need,
       summary: clean(d.summary, 1500),
       transcript,
@@ -93,11 +95,11 @@ export default async function handler(req: Req, res: Res) {
     const wa = whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g, '').replace(/^0/, '234')}` : '';
     const html = `<div style="font-family:Arial,sans-serif;line-height:1.5">
       <h2 style="margin:0 0 12px">${hasContact ? 'New lead from your AI voice agent' : 'New conversation on your AI voice agent'}</h2>
-      ${line('Name', name)}${line('Business', business)}${line('Package', pkg)}${line('WhatsApp', whatsapp)}${line('Needs', need)}${line('Call length', d.duration_seconds ? `${d.duration_seconds}s` : null)}
+      ${line('Name', name)}${line('Business', business)}${line('Package', pkg)}${line('WhatsApp', whatsapp)}${line('Email', email)}${line('Needs', need)}${line('Call length', d.duration_seconds ? `${d.duration_seconds}s` : null)}
       ${d.summary ? `<p style="margin-top:12px">${esc(String(d.summary).slice(0, 1500))}</p>` : ''}
       ${wa ? `<p><a href="${wa}" style="background:#25d366;color:#000;padding:10px 20px;text-decoration:none;border-radius:5px;display:inline-block">Message on WhatsApp</a></p>` : ''}
       <p><a href="${SITE}/greatness">Open your admin to see the full transcript</a></p></div>`;
-    await sendMail(NOTIFY, hasContact ? `New lead: ${name || whatsapp}` : 'New AI agent conversation', html);
+    await sendMail(NOTIFY, hasContact ? `New lead: ${name || whatsapp || email}` : 'New AI agent conversation', html);
   }
   return res.status(200).json({ ok: true });
 }

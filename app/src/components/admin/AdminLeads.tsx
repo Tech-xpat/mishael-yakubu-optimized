@@ -8,6 +8,7 @@ interface Lead {
   business: string | null;
   package_interest: string | null;
   whatsapp: string | null;
+  email: string | null;
   need: string | null;
   summary: string | null;
   transcript: { role: string; text: string }[] | null;
@@ -73,6 +74,7 @@ export default function AdminLeads() {
             {l.business && <p><span className="text-white/50">Business:</span> {l.business}</p>}
             {l.package_interest && <p><span className="text-white/50">Package:</span> {l.package_interest}</p>}
             {l.whatsapp && <p><span className="text-white/50">WhatsApp:</span> {l.whatsapp}</p>}
+            {l.email && <p><span className="text-white/50">Email:</span> <a href={`mailto:${l.email}`} className="underline">{l.email}</a></p>}
             {l.need && <p><span className="text-white/50">Needs:</span> {l.need}</p>}
             {l.summary && <p className="text-white/65">{l.summary}</p>}
           </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, MessageCircle, Plus } from 'lucide-react';
-import { CARE_DISPLAY, WHATSAPP_DISPLAY, whatsappUrl } from '../lib/contact';
+import { BOOKING_URL, CARE_DISPLAY, WHATSAPP_DISPLAY, whatsappUrl } from '../lib/contact';
 
 const FAQ = [
   { q: 'How do I start a project?', a: 'Tap any "Get this package" button, or message me on WhatsApp. I reply there and we take it from the first message.' },
@@ -28,6 +28,11 @@ export default function Faq() {
           >
             <MessageCircle size={16} fill="currentColor" /> Ask your question <ArrowUpRight size={15} />
           </a>
+          {BOOKING_URL && (
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="key-btn group mt-3 inline-flex items-center gap-2.5 px-5 py-3 font-body text-xs font-semibold uppercase tracking-wider">
+              Book a meeting <ArrowUpRight size={15} />
+            </a>
+          )}
         </div>
 
         <ul className="divide-y divide-white/10 border-y border-white/10">

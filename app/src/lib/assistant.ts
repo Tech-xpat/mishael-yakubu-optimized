@@ -3,7 +3,7 @@
  * It runs entirely in the browser (no API keys), never invents prices or promises, and offers to hand
  * the conversation over to Mishael on WhatsApp whenever it cannot answer.
  */
-import { hasAnyPrice, priceLine, priceList } from './prices';
+import { hasAnyPrice, priceLine, priceList, priceOf } from './prices';
 import { clauses, compile, knownRatio, minScore, rank, suggest, tokens, type Topic } from './nlu';
 import {
   EMAIL,
@@ -92,7 +92,7 @@ const ENTRIES: Entry[] = [
     id: 'webdev',
     keys: ['web development', 'website', 'web app', 'web design', 'build a site', 'landing page', 'frontend', 'backend', 'online', 'internet', 'shop', 'store', 'online store', 'ecommerce', 'e-commerce', 'store online', 'shop online', 'put my business online'],
     answer: () =>
-      'Web Development: high-performance, responsive websites and web applications built with modern technologies such as React and Next.js, TypeScript and a Node.js backend, with API integration.',
+      'Web Development: high-performance, responsive websites and web applications built with modern technologies such as React and Next.js, TypeScript and a Node.js backend, with API integration.' + (priceOf('website') ? ` A website on its own is ${priceOf('website')}, depending on what you want built. The Mega Package already includes a business website.` : ' The Mega Package already includes a business website.'),
     chips: [ask('Show me the portfolio'), ask('Show me all packages')],
   },
   {
@@ -120,7 +120,7 @@ const ENTRIES: Entry[] = [
     id: 'packages',
     keys: ['package', 'bundle', 'offer', 'what do you offer', 'what service', 'your service', 'what do you do', 'what can you do', 'provide'],
     answer: () =>
-      'Mishael offers five Digital Services & Packages, and each level includes more than the last:\n\n1. Starter: 2 flyers, 2 advertisement videos, Facebook, YouTube and WhatsApp setup.\n2. Mini: 4 flyers, 3 advertisement videos and social media setup.\n3. Growth: Google registration, 2 physical banners, 50 printed flyers, 2 ID cards, 6 flyers, 4 advertisement videos.\n4. Mega: Google registration, 4 physical banners, 100 printed flyers, 4 ID cards, 10 flyers, 6 advertisement videos, social media setup and management.\n5. Super: everything in Mega plus full branding, full website development and administration, full SEO, all social media platforms and monthly management.\n\nThere are also additional services, and delivery takes 24 hours.' + (priceList('package') ? '\n\nPrices:\n' + priceList('package') : ''),
+      'Mishael offers five Digital Services & Packages, and each level includes more than the last:\n\n1. Starter: 2 flyers, 2 advertisement videos, Facebook, YouTube and WhatsApp setup.\n2. Mini: 4 flyers, 3 advertisement videos and social media setup.\n3. Growth: Google registration, 2 physical banners, 50 printed flyers, 2 ID cards, 6 flyers, 4 advertisement videos.\n4. Mega: Google registration, 4 physical banners, 100 printed flyers, 4 ID cards, 10 flyers, 6 advertisement videos, a business website, social media setup and management.\n5. Super: everything in Mega plus full branding, full website development and administration, full SEO, all social media platforms and monthly management.\n\nThere are also additional services, and delivery takes 24 hours.' + (priceList('package') ? '\n\nPrices:\n' + priceList('package') : ''),
     chips: [ask('Tell me about the Starter Package'), ask('What are the additional services?'), ask('How fast is delivery?'), WA_CHIP],
     offerWhatsApp: true,
   },
@@ -148,7 +148,7 @@ const ENTRIES: Entry[] = [
     id: 'mega',
     keys: ['mega package', 'mega'],
     answer: () =>
-      'Mega Package (Level 4): Google registration, 4 physical banners, 100 printed flyers, 4 ID cards, 10 flyers, 6 advertisement videos, social media setup and social media management.' + priceLine('mega'),
+      'Mega Package (Level 4): Google registration, 4 physical banners, 100 printed flyers, 4 ID cards, 10 flyers, 6 advertisement videos, a business website, social media setup and social media management.' + priceLine('mega'),
     chips: [WA_CHIP, ask('Show me all packages')],
   },
   {

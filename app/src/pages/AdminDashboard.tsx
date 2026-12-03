@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   Tag,
   Phone,
+  MessageCircle,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useSeo } from '../lib/seo';
@@ -28,6 +29,7 @@ import AdminCategories from '../components/admin/AdminCategories';
 import Collapsible from '../components/admin/Collapsible';
 import AdminEmailMarketing from '../components/admin/AdminEmailMarketing';
 import AdminLeads from '../components/admin/AdminLeads';
+import AdminTestimonials from '../components/admin/AdminTestimonials';
 import AdminPrices from '../components/admin/AdminPrices';
 import AdminBackup from '../components/admin/AdminBackup';
 import { allCategories, subcategoriesFor, fetchConfig, EMPTY_CONFIG, type CategoryConfig } from '../lib/categories';
@@ -487,6 +489,10 @@ const AdminDashboard = () => {
 
         <Collapsible title="Leads from the voice agent" icon={<Phone size={20} />} storageKey="leads" lazyMount>
           <AdminLeads />
+        </Collapsible>
+
+        <Collapsible title="Testimonials" icon={<MessageCircle size={20} />} storageKey="testimonials" lazyMount>
+          <AdminTestimonials />
         </Collapsible>
 
         <Collapsible title="Package prices & voice agent" icon={<Tag size={20} />} storageKey="prices" lazyMount>

@@ -25,6 +25,7 @@ const AIAutomation = lazy(() => import('./sections/AIAutomation'));
 const LiveDemo = lazy(() => import('./sections/LiveDemo'));
 const Process = lazy(() => import('./sections/Process'));
 const Faq = lazy(() => import('./sections/Faq'));
+const Testimonials = lazy(() => import('./sections/Testimonials'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -174,6 +175,9 @@ function App() {
         </DeferredSection>
         <DeferredSection eager={restoring} fallback={<SectionSkeleton />} rootMargin="2500px 0px">
           <Faq />
+        </DeferredSection>
+        <DeferredSection eager={restoring} fallback={null} rootMargin="2500px 0px">
+          <Testimonials />
         </DeferredSection>
         <Contact />
         <Footer />

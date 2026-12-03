@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { servicesWhatsappUrl } from '../lib/contact';
 import { usePrices } from '../lib/prices';
+import { PayButton } from '../components/PayModal';
 
 const PKG_KEYS = ['starter', 'mini', 'growth', 'mega', 'super'];
 const ADDON_KEYS = ['ssd', 'smm', 'idcards', 'daily', 'custom', 'bizcards', 'banners'];
@@ -83,6 +84,7 @@ const services: Service[] = [
       f(Clapperboard, '6 Advertisement Videos'),
       f(Share2, 'Social Media Setup'),
       f(Megaphone, 'Social Media Management'),
+      f(Globe, 'Business Website'),
     ],
   },
   {
@@ -291,6 +293,7 @@ const Services = () => {
                         <span>Get this package</span>
                         <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                       </a>
+                      <PayButton pkg={PKG_KEYS[i]} title={service.title} price={prices[PKG_KEYS[i]]} />
                     </div>
                   </div>
                 </div>
